@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mars Part3 API Testing (A2-A9)" tests="12" time="0.374">
+  <testsuite name="A2-A9 Happy Path / A2 - Login" id="3c66fd18-5de8-49f0-976b-847f51ac99d4" timestamp="2026-03-13T22:24:16.498Z" tests="4" failures="0" errors="0" time="0.185">
+    <testcase name="Response time under configured timeout" time="0.185" classname="A2A9HappyPathA2Login"/>
+    <testcase name="A2 status is 200/201" time="0.185" classname="A2A9HappyPathA2Login"/>
+    <testcase name="A2 token extracted" time="0.185" classname="A2A9HappyPathA2Login"/>
+    <testcase name="A2 response body is JSON object" time="0.185" classname="A2A9HappyPathA2Login"/>
+  </testsuite>
+  <testsuite name="A2-A9 Happy Path / A3 - Is User Authenticated" id="7b01958b-501f-43e1-be42-a9182a94da4b" timestamp="2026-03-13T22:24:16.498Z" tests="2" failures="0" errors="0" time="0.023">
+    <testcase name="Response time under configured timeout" time="0.023" classname="A2A9HappyPathA3IsUserAuthenticated"/>
+    <testcase name="A3 status is 200/204" time="0.023" classname="A2A9HappyPathA3IsUserAuthenticated"/>
+  </testsuite>
+  <testsuite name="A2-A9 Happy Path / A4 - Add Education" id="2cde9378-6ddf-4517-badb-af8ef770f980" timestamp="2026-03-13T22:24:16.498Z" tests="2" failures="0" errors="0" time="0.016">
+    <testcase name="Response time under configured timeout" time="0.016" classname="A2A9HappyPathA4AddEducation"/>
+    <testcase name="A4 status is 200/201" time="0.016" classname="A2A9HappyPathA4AddEducation"/>
+  </testsuite>
+  <testsuite name="A2-A9 Happy Path / A5 - Add Certification" id="f114f2eb-1c7a-42d9-97ee-a3508f99810f" timestamp="2026-03-13T22:24:16.498Z" tests="2" failures="0" errors="0" time="0.011">
+    <testcase name="Response time under configured timeout" time="0.011" classname="A2A9HappyPathA5AddCertification"/>
+    <testcase name="A5 status is 200/201" time="0.011" classname="A2A9HappyPathA5AddCertification"/>
+  </testsuite>
+  <testsuite name="A2-A9 Happy Path / A6 - Get Categories" id="faf203cc-42b8-4f09-8000-0ae6cef38763" timestamp="2026-03-13T22:24:16.498Z" tests="3" failures="0" errors="0" time="0.021">
+    <testcase name="Response time under configured timeout" time="0.021" classname="A2A9HappyPathA6GetCategories"/>
+    <testcase name="A6 status is 200" time="0.021" classname="A2A9HappyPathA6GetCategories"/>
+    <testcase name="A6 body is object/array" time="0.021" classname="A2A9HappyPathA6GetCategories"/>
+  </testsuite>
+  <testsuite name="A2-A9 Happy Path / A7 - Add Listing" id="b0536310-66f1-4b2b-8030-6ef926ef703e" timestamp="2026-03-13T22:24:16.498Z" tests="3" failures="0" errors="0" time="0.006">
+    <testcase name="Response time under configured timeout" time="0.006" classname="A2A9HappyPathA7AddListing"/>
+    <testcase name="A7 status is 200/201" time="0.006" classname="A2A9HappyPathA7AddListing"/>
+    <testcase name="A7 listing id captured when available" time="0.006" classname="A2A9HappyPathA7AddListing"/>
+  </testsuite>
+  <testsuite name="A2-A9 Happy Path / A8 - Search Listings" id="e3c5a94c-fa10-4ac9-a0ca-019c8f997628" timestamp="2026-03-13T22:24:16.498Z" tests="3" failures="0" errors="0" time="0.085">
+    <testcase name="Response time under configured timeout" time="0.085" classname="A2A9HappyPathA8SearchListings"/>
+    <testcase name="A8 status is 200" time="0.085" classname="A2A9HappyPathA8SearchListings"/>
+    <testcase name="A8 response is object/array" time="0.085" classname="A2A9HappyPathA8SearchListings"/>
+  </testsuite>
+  <testsuite name="A2-A9 Happy Path / A9 - Delete Created Listing (Destructive)" id="a7a104e0-d152-4d72-b07a-d65050f8398e" timestamp="2026-03-13T22:24:16.498Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Response time under configured timeout" time="0.004" classname="A2A9HappyPathA9DeleteCreatedListingDestructive"/>
+    <testcase name="A9 status is 200/204/404" time="0.004" classname="A2A9HappyPathA9DeleteCreatedListingDestructive"/>
+  </testsuite>
+  <testsuite name="Negative Cases / N1 - Login with invalid credentials" id="00ab8dc4-2ddd-4265-9f57-9f6914d27cae" timestamp="2026-03-13T22:24:16.498Z" tests="3" failures="0" errors="0" time="0.010">
+    <testcase name="Response time under configured timeout" time="0.010" classname="NegativeCasesN1LoginWithInvalidCredentials"/>
+    <testcase name="N1 status is 200/400/401" time="0.010" classname="NegativeCasesN1LoginWithInvalidCredentials"/>
+    <testcase name="N1 login rejected by API contract" time="0.010" classname="NegativeCasesN1LoginWithInvalidCredentials"/>
+  </testsuite>
+  <testsuite name="Negative Cases / N2 - Add Education without auth token" id="40ee3e28-68a3-4e95-85af-d26e95c87ffe" timestamp="2026-03-13T22:24:16.498Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Response time under configured timeout" time="0.003" classname="NegativeCasesN2AddEducationWithoutAuthToken"/>
+    <testcase name="N2 status is 401/403" time="0.003" classname="NegativeCasesN2AddEducationWithoutAuthToken"/>
+  </testsuite>
+  <testsuite name="Negative Cases / N3 - Add Listing invalid payload" id="58eb36f6-b5b5-4f21-8fab-91389ddfbd4c" timestamp="2026-03-13T22:24:16.498Z" tests="3" failures="0" errors="0" time="0.005">
+    <testcase name="Response time under configured timeout" time="0.005" classname="NegativeCasesN3AddListingInvalidPayload"/>
+    <testcase name="N3 status is 200" time="0.005" classname="NegativeCasesN3AddListingInvalidPayload"/>
+    <testcase name="N3 invalid payload rejected by API contract" time="0.005" classname="NegativeCasesN3AddListingInvalidPayload"/>
+  </testsuite>
+  <testsuite name="Destructive &amp; Cleanup / D1 - Delete listing with invalid id" id="bc34249f-c2ef-4603-b664-5e6ca7c6023c" timestamp="2026-03-13T22:24:16.498Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Response time under configured timeout" time="0.005" classname="DestructiveAmpCleanupD1DeleteListingWithInvalidId"/>
+    <testcase name="D1 status is 400/404" time="0.005" classname="DestructiveAmpCleanupD1DeleteListingWithInvalidId"/>
+  </testsuite>
+</testsuites>
