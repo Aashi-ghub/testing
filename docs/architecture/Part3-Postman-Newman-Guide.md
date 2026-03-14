@@ -22,27 +22,17 @@ Run order is already top-to-bottom for submission flow.
 
 ### Option 1: one-command runner
 ```powershell
-powershell -ExecutionPolicy Bypass -File api/postman/newman/Run-Part3.ps1
+powershell -ExecutionPolicy Bypass -File api/postman/newman/Run-Part3.ps1 run
 ```
 
 ### Option 2: direct Newman command
 ```powershell
-newman run api/postman/Mars-Part3-A2-A9.postman_collection.json \
-  --environment api/postman/Mars-Part3.local.postman_environment.json \
-  --iteration-data api/postman/data/part3-users.csv \
-  --timeout-request 15000 \
-  --reporters cli,json,junit \
-  --reporter-json-export api/postman/newman/reports/part3-report.json \
-  --reporter-junit-export api/postman/newman/reports/part3-junit.xml
+newman run api/postman/Mars-Part3-A2-A9.postman_collection.json --environment api/postman/Mars-Part3.local.postman_environment.json --iteration-data api/postman/data/part3-users.csv --timeout-request 15000 --reporters "cli,json,junit" --reporter-json-export api/postman/newman/reports/part3_api-report.json --reporter-junit-export api/postman/newman/reports/part3_api-junit.xml
 ```
 
 ### Optional HTML report (if reporter installed)
 ```powershell
-newman run api/postman/Mars-Part3-A2-A9.postman_collection.json \
-  --environment api/postman/Mars-Part3.local.postman_environment.json \
-  --iteration-data api/postman/data/part3-users.csv \
-  --reporters cli,htmlextra \
-  --reporter-htmlextra-export api/postman/newman/reports/part3-htmlextra.html
+newman run api/postman/Mars-Part3-A2-A9.postman_collection.json --environment api/postman/Mars-Part3.local.postman_environment.json --iteration-data api/postman/data/part3-users.csv --reporters "cli,htmlextra" --reporter-htmlextra-export api/postman/newman/reports/part3_api-htmlextra.html
 ```
 
 ## Endpoint assumptions (verify once in Chrome Network)
@@ -61,8 +51,9 @@ These are pre-wired and may need path updates in environment if your local API d
 - Do not hardcode inside requests.
 
 ## Excel-ready output
-- Template: `analysis/excel/final/templates/Part3-API-Results-Template.csv`
-- Fill from Newman reports (`part3-report.json`, `part3-junit.xml`)
+- Final CSV: `analysis/excel/final/Part3-API-Results-Final.csv`
+- Final workbook: `analysis/excel/final/Part3-API-Results-Final.xlsx`
+- Generated reports: `part3_api-report.json`, `part3_api-junit.xml`, `part3_api-report.html`
 
 ## Final submission checklist
 - `docs/submission-evidence/Part3-Submission-Checklist.md`
